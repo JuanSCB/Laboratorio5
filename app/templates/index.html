@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Partidos</h1>
+  <table class="table table-striped">
+    <thead>
+      <tr><th>Fecha</th><th>Local</th><th>Visitante</th><th>Estadio</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+    {% for p in partidos %}
+      <tr>
+        <td>{{ p.fecha }}</td>
+        <td>{{ p.equipo_local }}</td>
+        <td>{{ p.equipo_visitante }}</td>
+        <td>{{ p.estadio }}</td>
+        <td><a class="btn btn-sm btn-primary" href="/prediccion/new/{{ p.id }}">Registrar predicción</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">No hay partidos</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

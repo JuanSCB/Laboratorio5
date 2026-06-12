@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Nueva predicción</h2>
+  <p>Partido: <strong>{{ partido.equipo_local }} vs {{ partido.equipo_visitante }}</strong></p>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Ganador</label>
+      <select class="form-select" name="ganador">
+        <option value="local">Local</option>
+        <option value="visitante">Visitante</option>
+        <option value="empate">Empate</option>
+      </select>
+    </div>
+    <div class="mb-3 row">
+      <div class="col">
+        <label class="form-label">Goles Local</label>
+        <input class="form-control" type="number" name="goles_local" value="0" min="0">
+      </div>
+      <div class="col">
+        <label class="form-label">Goles Visitante</label>
+        <input class="form-control" type="number" name="goles_visitante" value="0" min="0">
+      </div>
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-secondary" href="/">Volver</a>
+  </form>
+{% endblock %}

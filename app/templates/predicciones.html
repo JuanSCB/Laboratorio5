@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Predicciones</h1>
+  <table class="table table-bordered">
+    <thead><tr><th>ID</th><th>Partido</th><th>Ganador</th><th>Goles Local</th><th>Goles Visitante</th></tr></thead>
+    <tbody>
+    {% for pr in predicciones %}
+      <tr>
+        <td>{{ pr.id }}</td>
+        <td>{{ pr.partido.equipo_local }} vs {{ pr.partido.equipo_visitante }}</td>
+        <td>{{ pr.ganador }}</td>
+        <td>{{ pr.goles_local }}</td>
+        <td>{{ pr.goles_visitante }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">No hay predicciones</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
